@@ -1,3 +1,14 @@
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+from sklearn.datasets import make_blobs
+
+X, y = make_blobs(n_samples=300, n_features=2, centers=4, cluster_std=0.60, random_state=0)
+
+k = 4 # We know there are 4 true clusters in our synthetic data
+kmeans = KMeans(n_clusters=k, init='k-means++', max_iter=300, n_init=10, random_state=0)
+cluster_labels = kmeans.fit_predict(X) 
+
 # Calculate Silhouette Score for K=4
 sil_score = silhouette_score(X, cluster_labels)
 print(f"Silhouette Score for K={k}: {sil_score:.2f}")
